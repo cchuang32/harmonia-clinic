@@ -119,7 +119,7 @@ export function regenerationPage(updated) {
 <section class="page-head">
   <div class="wrap">
     <span class="eyebrow">Regenerative Injection</span>
-    <h1>自體骨髓及 PRP 再生注射</h1>
+    <h1>自體骨髓（BMA）及 PRP 再生注射</h1>
     <p>兩種再生注射，生長因子都來自你自己的身體。這一頁把「東西從哪裡取、怎麼打、當天會發生什麼事」寫清楚，讓你在決定之前就先知道全部流程。</p>
     ${pageByline(updated)}
   </div>
@@ -216,7 +216,8 @@ export function regenerationPage(updated) {
 `;
 
   return {
-    title: '自體骨髓及 PRP 再生注射',
+    title: '自體骨髓（BMA）及 PRP 再生注射',
+    titleArea: true,
     description: '自體骨髓（BMA）與 PRP 再生注射衛教說明：生長因子取自本人、超音波導引定位，從確認診斷、採集、注射到回診的完整流程，以及效果與證據的限制。',
     active: '/regeneration/',
     canonical: '/regeneration/',

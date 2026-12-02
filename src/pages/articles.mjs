@@ -46,6 +46,7 @@ export function articlesPage(articles) {
 
   return {
     title: '衛教文章',
+    titleArea: true,
     description: `${site.nameZh}的衛教文章：疼痛與再生注射、慢性病照護、常見症狀說明與就診須知，由黃佳君醫師撰寫，把診間裡最常被問到的問題寫成看得懂的說明。`,
     active: '/articles/',
     canonical: '/articles/',

@@ -75,6 +75,11 @@ export const site = {
     // 首頁 <title> 會接在「君禾診所 Harmonia Clinic」後面，讓搜尋看得到地區與科別。
     // 留空字串則不加。其他頁面不受影響。
     homeTitleSuffix: '新竹湖口診所・慢性病與疼痛診療',
+
+    // 固定頁（治療項目、地理位置、醫師介紹⋯）的 <title> 會在診所名前面加上這個地區，
+    // 例如「治療項目｜新竹湖口 君禾診所 Harmonia Clinic」，讓搜尋「湖口診所」的人比較容易找到。
+    // 文章頁不加（文章標題本身已經很長）。留空字串則不加。
+    pageTitleArea: '新竹湖口',
     streetAddress: '中山路一段 596 號',
     addressLocality: '湖口鄉',
     addressRegion: '新竹縣',

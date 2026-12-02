@@ -4,31 +4,31 @@
     "updated": "2026-11-29"
   },
   "services": {
-    "hash": "93a51fbb7d93fa68",
-    "updated": "2026-09-26"
+    "hash": "b3efe7d6b1c19454",
+    "updated": "2026-12-02"
   },
   "regeneration": {
-    "hash": "79dd8b9e764bbd20",
-    "updated": "2026-09-26"
+    "hash": "fa2dd4e432e0c9fd",
+    "updated": "2026-12-02"
   },
   "features": {
-    "hash": "e32cd378184af168",
-    "updated": "2026-10-14"
+    "hash": "a7f9cefba2739fd8",
+    "updated": "2026-12-02"
   },
   "doctors": {
-    "hash": "72949e2526b99d4b",
-    "updated": "2026-09-26"
+    "hash": "60f25e88fcce4346",
+    "updated": "2026-12-02"
   },
   "articles": {
-    "hash": "68c8496a28781e48",
-    "updated": "2026-11-29"
+    "hash": "31da66071b1989b7",
+    "updated": "2026-12-02"
   },
   "location": {
-    "hash": "69273aa615af3d7a",
-    "updated": "2026-11-07"
+    "hash": "7248c2ee1a18625b",
+    "updated": "2026-12-02"
   },
   "notice": {
-    "hash": "7bd819f983d99781",
-    "updated": "2026-09-26"
+    "hash": "f5d2248b43356ebd",
+    "updated": "2026-12-02"
   }
 }

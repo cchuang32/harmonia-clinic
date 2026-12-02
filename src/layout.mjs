@@ -118,6 +118,7 @@ function clinicSchema() {
  * 產生完整 HTML 頁面
  * @param {object} o
  * @param {string} o.title      <title> 用
+ * @param {boolean} [o.titleArea] 固定頁設 true：標題在診所名前加上 seo.pageTitleArea（例如「新竹湖口」）
  * @param {string} o.description meta description
  * @param {string} o.active     目前頁籤 href
  * @param {string} o.body       頁面主體 HTML
@@ -129,7 +130,7 @@ function clinicSchema() {
  */
 export function page(o) {
   const title = o.title
-    ? `${esc(o.title)}｜${esc(site.nameZh)} ${esc(site.nameEn)}`
+    ? `${esc(o.title)}｜${o.titleArea && site.seo.pageTitleArea ? `${esc(site.seo.pageTitleArea)} ` : ''}${esc(site.nameZh)} ${esc(site.nameEn)}`
     : `${esc(site.nameZh)} ${esc(site.nameEn)}${site.seo.homeTitleSuffix ? `｜${esc(site.seo.homeTitleSuffix)}` : ''}`;
   const canonical = site.url + (o.canonical || '/');
   const ogImage = site.url + url(o.ogImage || site.hero.image);

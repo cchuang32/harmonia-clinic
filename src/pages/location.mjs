@@ -186,6 +186,7 @@ ${exterior.length ? `<section class="section">
 
   return {
     title: '地理位置',
+    titleArea: true,
     description: `${site.nameZh}地址：${site.contact.address}，電話 ${site.contact.phone}。看診時間、交通方式、停車資訊與聯絡方式。`,
     active: '/location/',
     canonical: '/location/',

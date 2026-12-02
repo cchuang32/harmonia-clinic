@@ -184,6 +184,7 @@ ${pillars.map((p) => `<section class="section section--paper">
 
   return {
     title: '本院特色',
+    titleArea: true,
     description: `設備不在於做得多，而是用在真正需要的時候。${site.nameZh}位於新竹湖口，備有數位 X 光、肌肉骨骼神經超音波、超音波導引注射、體外震波與營養點滴，原理與過程都說清楚。`,
     active: '/features/',
     canonical: '/features/',

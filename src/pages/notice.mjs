@@ -169,6 +169,7 @@ export function noticePage() {
 
   return {
     title: '就醫須知',
+    titleArea: true,
     description: `${site.nameZh}就醫須知：看診原則、看診時間、掛號方式與收費說明。${site.contact.address}，電話 ${site.contact.phone}。`,
     active: '/notice/',
     canonical: '/notice/',
