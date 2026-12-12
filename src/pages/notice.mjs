@@ -117,7 +117,7 @@ export function noticePage() {
   </div>
 </section>
 
-<section class="section section--tint">
+<section class="section section--tint" id="hours">
   <div class="wrap measure">
     <div class="section-head">
       <span class="eyebrow">Hours &amp; Registration</span>

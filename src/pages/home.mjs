@@ -36,7 +36,7 @@ export function homePage(articles) {
         <div class="btn-row">
           <a class="btn btn--primary" href="${site.contact.phoneHref}">${icons.phone} 預約掛號 ${esc(site.contact.phone)}</a>
           <a class="btn btn--ghost" href="${esc(site.contact.lineUrl)}" target="_blank" rel="noopener">${icons.chat} 加入 LINE 好友</a>
-          <a class="btn btn--ghost" href="${url('/services/')}">看看治療項目</a>
+          <a class="btn btn--ghost" href="${url('/notice/')}#hours">看診時間與掛號</a>
         </div>
       </div>
     </div>

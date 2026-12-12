@@ -220,6 +220,8 @@ ${o.body}
     </div>
   </div>
   <div class="wrap footer-bottom">
+    <!-- 醫療機構網際網路資訊管理辦法第 4 條：首頁須以明顯文字聲明，不可刪除 -->
+    <p class="footer-legal">禁止任何網際網路服務業者轉錄本網站資訊供人點閱。但透過網路搜尋或超連結，直接進入本網站點閱者，不在此限。</p>
     <p>© ${new Date().getFullYear()} ${esc(site.nameZh)} ${esc(site.nameEn)}．本網站內容僅供健康資訊參考，不能取代醫師診斷與治療。</p>
   </div>
 </footer>

@@ -1,11 +1,11 @@
 {
   "/": {
-    "hash": "27fb58bd952e3e3c",
-    "updated": "2026-12-06"
+    "hash": "aa807e3bbbddc64e",
+    "updated": "2026-12-12"
   },
   "services": {
-    "hash": "b3efe7d6b1c19454",
-    "updated": "2026-12-02"
+    "hash": "9ab0b5bb798a6bac",
+    "updated": "2026-12-12"
   },
   "regeneration": {
     "hash": "43ea3f49746e3656",
@@ -20,15 +20,15 @@
     "updated": "2026-12-02"
   },
   "articles": {
-    "hash": "78d3437695d00051",
-    "updated": "2026-12-09"
+    "hash": "6210b866c3a5ca10",
+    "updated": "2026-12-12"
   },
   "location": {
     "hash": "7248c2ee1a18625b",
     "updated": "2026-12-02"
   },
   "notice": {
-    "hash": "f5d2248b43356ebd",
-    "updated": "2026-12-02"
+    "hash": "998ea389a31eb729",
+    "updated": "2026-12-12"
   }
 }

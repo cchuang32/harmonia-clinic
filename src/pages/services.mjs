@@ -26,11 +26,24 @@ const groups = [
     wide: true,
     // 依身體部位分組。病人通常知道自己「哪裡痛」，不見得知道病名，
     // 先讓他找到部位，再往下找名稱。
+    // reads：該部位的相關衛教文章 [網址, 顯示文字]。有新文章時加在這裡。
     subgroups: [
-      { label: '脊椎腰背', items: ['肩頸痠痛', '腰痠背痛', '坐骨神經痛', '椎間盤突出', '脊椎滑脫', '脊椎狹窄', '骨刺'] },
-      { label: '肩肘手', items: ['五十肩', '肩夾擠', '肩旋轉肌腱撕裂傷', '網球肘', '媽媽手', '腕隧道症候群', '扳機指'] },
-      { label: '膝與足', items: ['膝退化性關節炎', '十字韌帶撕裂傷', '膝半月板撕裂傷', '足底筋膜炎'] },
-      { label: '其他疼痛', items: ['扭拉挫傷', '手術後疼痛', '運動傷害'] },
+      { label: '脊椎腰背', items: ['肩頸痠痛', '腰痠背痛', '坐骨神經痛', '椎間盤突出', '脊椎滑脫', '脊椎狹窄', '骨刺'],
+        reads: [
+          ['/20261206-first-visit-neck-back-pain/', '第一次看診會做哪些評估'],
+          ['/20260906-lumbar-stenosis/', '腰椎狹窄一定要開刀嗎'],
+          ['/20261025-stiff-neck/', '落枕一直反覆'],
+        ] },
+      { label: '肩肘手', items: ['五十肩', '肩夾擠', '肩旋轉肌腱撕裂傷', '網球肘', '媽媽手', '腕隧道症候群', '扳機指'],
+        reads: [
+          ['/20261105-frozen-shoulder/', '五十肩會自己好嗎'],
+          ['/20261017-rotator-cuff-tear/', '旋轉肌腱撕裂一定要開刀嗎'],
+          ['/20261129-calcific-tendinitis/', '肩膀鈣化一定要清掉嗎'],
+        ] },
+      { label: '膝與足', items: ['膝退化性關節炎', '十字韌帶撕裂傷', '膝半月板撕裂傷', '足底筋膜炎'],
+        reads: [['/20261119-accessory-navicular/', '腳內側多一塊凸骨：副舟狀骨']] },
+      { label: '其他疼痛', items: ['扭拉挫傷', '手術後疼痛', '運動傷害'],
+        reads: [['/20260920-pain-four-steps/', '骨骼肌肉疼痛，治療的四個階梯']] },
     ],
   },
   {
@@ -60,7 +73,9 @@ const block = (g) => `<div class="card service-block${g.wide ? ' service-block--
         ${g.subgroups
           ? `<div class="service-sub">${g.subgroups.map((sg) => `<div class="service-sub-row">
           <span class="service-sub-label">${esc(sg.label)}</span>
-          ${chips(sg.items)}
+          <div>${chips(sg.items)}${sg.reads
+            ? `<p class="service-reads">相關文章：${sg.reads.map(([h, t]) => `<a href="${url(h)}">${esc(t)}</a>`).join('、')}</p>`
+            : ''}</div>
         </div>`).join('\n          ')}</div>`
           : chips(g.items)}
         ${g.note ? `<p class="service-block-note">${esc(g.note)}</p>` : ''}

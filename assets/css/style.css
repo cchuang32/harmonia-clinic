@@ -415,6 +415,10 @@ a.card--link:hover .card-more span,
   font-size: 14px; font-weight: 700; line-height: 1.5;
 }
 .card .service-sub-row ul.chip-list { margin-top: 0; }
+/* 每個部位底下的相關衛教文章 */
+.service-reads { margin-top: 12px; font-size: 14.5px; line-height: 1.9; color: var(--ink-500); }
+.service-reads a { color: var(--green-700); text-decoration: underline; text-underline-offset: 3px; }
+.service-reads a:hover { color: var(--green-900); }
 
 /* 窄螢幕：部位標籤改成獨立一行，項目才有足夠寬度 */
 @media (max-width: 620px) {
@@ -884,6 +888,18 @@ ul.chip-list, .card ul.chip-list {
 .table-scroll th { background: var(--green-050); color: var(--green-900); font-weight: 700; white-space: nowrap; }
 .table-scroll tr:last-child td { border-bottom: 0; }
 
+/* 兩欄的表：手機上每一列改成「標題在上、說明在下」，不必左右滑。
+   文章開頭的速覽表有急診警訊，一定要一眼看得完整。三欄以上的表維持橫捲。 */
+@media (max-width: 640px) {
+  .table-stack table { display: block; min-width: 0; }
+  .table-stack thead { display: none; }
+  .table-stack tbody, .table-stack tr, .table-stack td { display: block; }
+  .table-stack tr { padding: 12px 14px; border-bottom: 1px solid var(--line); }
+  .table-stack tr:last-child { border-bottom: 0; }
+  .table-stack td { padding: 0; border-bottom: 0; line-height: 1.8; }
+  .table-stack td:first-child { margin-bottom: 4px; font-weight: 700; color: var(--green-900); }
+}
+
 .article-foot {
   max-width: var(--measure); margin: clamp(36px, 6vw, 56px) auto 0;
   padding-top: 26px; border-top: 1px solid var(--line);
@@ -1046,6 +1062,8 @@ ul.chip-list, .card ul.chip-list {
 .footer-hours + .footer-hours { margin-top: 10px; }
 .footer-bottom { margin-top: clamp(30px, 5vw, 46px); padding-top: 20px; padding-bottom: 26px; border-top: 1px solid rgba(255, 255, 255, .14); }
 .footer-bottom p { font-size: 13px; color: rgba(255, 255, 255, .55); line-height: 1.8; }
+/* 禁止轉錄聲明：法規要求「明顯文字」，字級與對比不可調成和版權那行一樣淡 */
+.footer-bottom .footer-legal { margin-bottom: 8px; font-size: 14.5px; color: rgba(255, 255, 255, .88); }
 
 /* ---------- 動態偏好 ---------- */
 @media (prefers-reduced-motion: reduce) {
