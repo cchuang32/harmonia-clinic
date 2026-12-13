@@ -14,6 +14,8 @@ const types = [
     icon: 'syringe',
     title: '自體骨髓再生注射治療',
     desc: '自體骨髓再生治療，是抽取自己少量的骨髓液，不經離心處理，不加入抗凝劑，直接注射到受傷或疼痛的部位，利用骨髓中原有的間質基質細胞、生長因子、與細胞激素等，幫助身體啟動修復。因為使用的是自己的骨髓，不會有異體排斥的問題。至於骨髓從哪裡抽、需要治療幾次、多久一次，會依每個人的病況而不同，由醫師評估後為您說明。',
+    // link：填了就在卡片底部出現一行連結
+    link: { href: '/20260823-bma-guide/', label: '治療前你會想知道的事' },
   },
   {
     icon: 'iv',
@@ -96,6 +98,7 @@ export function regenerationPage(updated) {
         <div class="card-icon">${icons[t.icon]}</div>
         <h3>${esc(t.title)}</h3>
         <p>${esc(t.desc)}</p>
+        ${t.link ? `<a class="service-block-link" href="${url(t.link.href)}">${esc(t.link.label)}<span aria-hidden="true">→</span></a>` : ''}
       </div>`).join('\n      ')}
     </div>
   </div>
