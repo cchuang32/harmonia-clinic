@@ -232,6 +232,20 @@ export const supabase = {
 專案若連續一週完全沒有請求，Supabase 會自動暫停，要到後台按一下才會恢復。
 暫停期間數字不會增加，但網站其他部分完全正常。
 
+### 聯絡按鈕被點幾次
+
+同一張表也記「電話、LINE、線上掛號、看診時間、導航」各被點幾次，按月分開累計，
+只有次數，沒有任何訪客資料。名稱是 `tap-年月-按鈕-位置-頁面`：
+
+- 按鈕：`phone` 電話、`line` LINE、`booking` 線上掛號、`hours` 看診時間、`map` 導航
+- 位置：`bar` 手機底部快捷列、`footer` 頁尾、`page` 內文
+- 點了不等於打通電話或掛號成功；同一次瀏覽、同一顆按鈕只算一次
+- 本機預覽不會送出，只有正式網站才計數
+
+```sql
+select slug, views from public.page_views where slug like 'tap-202612-%' order by views desc;
+```
+
 ### 想看目前數字或歸零
 
 到 Supabase 左側 **SQL Editor** 執行：

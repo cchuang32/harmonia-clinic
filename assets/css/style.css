@@ -763,6 +763,8 @@ ul.chip-list, .card ul.chip-list {
 .article-qr-code svg { display: block; width: 100%; height: 100%; }
 .article-qr-text { font-size: 13.5px; line-height: 1.6; color: var(--ink-500); }
 @media print { .article-share-line { display: none; } }
+/* 手機上看文章時，自己的手機掃不到自己的螢幕，QR 碼只占版面。電腦版與列印版保留。 */
+@media screen and (max-width: 640px) { .article-qr { display: none; } }
 
 /* HERO 圖片：等比例縮放，寬度不超過內容文字區 */
 .article-hero { margin: clamp(24px, 4vw, 34px) auto 0; max-width: var(--measure); }
@@ -910,6 +912,19 @@ ul.chip-list, .card ul.chip-list {
   font-size: 14.5px; line-height: 1.85; color: var(--ink-700);
 }
 .article-notice strong { color: var(--green-900); }
+
+/* 文章結尾的看診資訊：不加底色框，避免和上面的「提醒」框相黏 */
+.article-visit { margin-top: 30px; }
+.article-visit h2 { font-family: var(--serif); font-size: 20px; line-height: 1.5; font-weight: 700; color: var(--green-900); }
+.article-visit p { margin-top: 8px; font-size: 15.5px; line-height: 1.9; color: var(--ink-700); }
+.article-visit ul { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; grid-template-columns: repeat(4, 1fr); }
+.article-visit a {
+  display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 8px 10px;
+  border: 1px solid var(--green-500); border-radius: var(--radius-sm); background: #fff;
+  color: var(--green-700); font-size: 15px; font-weight: 500; line-height: 1.5; text-align: center; text-decoration: none;
+}
+.article-visit a:hover { background: var(--green-050); }
+@media (max-width: 640px) { .article-visit ul { grid-template-columns: 1fr 1fr; } }
 
 .article-nav { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 26px; }
 .article-nav a {
@@ -1066,6 +1081,33 @@ ul.chip-list, .card ul.chip-list {
 .footer-bottom .footer-legal { margin-bottom: 8px; font-size: 14.5px; color: rgba(255, 255, 255, .88); }
 
 /* ---------- 動態偏好 ---------- */
+/* 手機底部快捷列（首頁沒有，見 layout.mjs 的 quickbar）。
+   字級跟著右上角的文字大小放大，但用 font-size 而不是 zoom，四顆才不會擠出畫面。 */
+.quickbar { display: none; }
+@media screen and (max-width: 640px) {
+  .quickbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    padding-bottom: env(safe-area-inset-bottom);
+    background: #fff; border-top: 1px solid var(--line);
+    box-shadow: 0 -4px 16px rgba(35, 38, 31, .07);
+    font-size: 14px;
+  }
+  .quickbar a {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+    min-height: 60px; padding: 6px 2px;
+    color: var(--green-700); font-weight: 500; line-height: 1.3; text-decoration: none; white-space: nowrap;
+  }
+  .quickbar a + a { border-left: 1px solid var(--line); }
+  .quickbar a:active { background: var(--green-050); }
+  .quickbar svg { width: 22px; height: 22px; }
+  html[data-fs="1"] .quickbar { font-size: 15.5px; }
+  html[data-fs="2"] .quickbar { font-size: 17px; }
+  /* 留出快捷列的高度，頁尾最後一行才不會被蓋住；用鍵盤移動時焦點也不會躲在後面 */
+  body:has(.quickbar) .site-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  html:has(.quickbar) { scroll-padding-bottom: 84px; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; transition-duration: .001ms !important; }

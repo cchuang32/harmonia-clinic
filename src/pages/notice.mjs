@@ -7,7 +7,7 @@ import { icons } from '../components.mjs';
 // 原稿是診所提供的《君禾診所-就醫須知-網頁版.html》，2026-09-15 依討論修正後放上：
 //   ・法條引用改成不會被抓語病的寫法（醫師法第 11 條有但書；醫療法 63／64 條不直接引用）
 //   ・健保卡補卡期限依網站主人指示寫 10 日
-//   ・代領不需委託書；LINE 與 Google 預約尚未開放
+//   ・代領不需委託書；線上掛號（PinMed，Google 商家的「線上預訂」也連到這裡）與 LINE 預約，2026-12 都已開放
 // 內文可以用 <strong>，所以 rules / fees 的文字不經過 esc()，改字時注意不要打出 < 或 &。
 //
 // ★ 網址 /notice/ 已經印成 QR 碼貼在診所牆上（A3 精簡版），不可以改網址或刪掉這一頁。
@@ -53,13 +53,13 @@ const rules = [
   },
 ];
 
-// 掛號管道。LINE 或 Google 預約開放後，把 soon 拿掉、desc 改成實際說明，
-// 並記得回頭改首頁與地理位置頁的 LINE 按鈕文字、tools/build.mjs 的 llms.txt。
+// 掛號管道。href 填了就在說明後面加一個連結；soon: true 會顯示「即將開放」小標籤。
+// 管道有增減時，記得一起改首頁與地理位置頁的 LINE 文字、開診公告、tools/build.mjs 的 llms.txt。
 const channels = [
   { title: '現場掛號', desc: '自各診次開診時間起開放，額滿或該診次結束前 15 分鐘停止掛號。' },
   { title: '電話掛號', desc: `${site.contact.phone}，看診時間內由櫃檯人員為您服務。` },
-  { title: 'LINE 預約', desc: '目前請以現場或電話掛號。', soon: true },
-  { title: 'Google 預約', desc: '目前請以現場或電話掛號。', soon: true },
+  { title: '線上掛號', desc: '透過 PinMed 掛號平台預約。在 Google 搜尋「君禾診所」按「線上預訂」，也會到同一個頁面。', href: site.contact.bookingUrl, linkText: '前往線上掛號' },
+  { title: 'LINE 預約', desc: '加入君禾診所 LINE 官方帳號後，就可以在 LINE 裡預約掛號。', href: site.contact.lineUrl, linkText: '加入 LINE 好友' },
 ];
 
 const notes = [
@@ -129,7 +129,7 @@ export function noticePage() {
 
     <h3 class="doctor-group-title notice-subtitle">掛號方式</h3>
     <dl class="info-list">
-      ${channels.map((c) => `<div class="info-row"><dt>${esc(c.title)}</dt><dd>${c.soon ? '<span class="notice-soon">即將開放</span> ' : ''}${esc(c.desc)}</dd></div>`).join('\n      ')}
+      ${channels.map((c) => `<div class="info-row"><dt>${esc(c.title)}</dt><dd>${c.soon ? '<span class="notice-soon">即將開放</span> ' : ''}${esc(c.desc)}${c.href ? ` <a style="white-space:nowrap" href="${esc(c.href)}" target="_blank" rel="noopener">${esc(c.linkText)}</a>` : ''}</dd></div>`).join('\n      ')}
     </dl>
 
     <div class="article-notice notice-callout">

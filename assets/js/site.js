@@ -4,6 +4,7 @@
    2) 文字大小按鈕（A− / A+）
    3) 列印時展開文章摺疊區
    4) Supabase 瀏覽計數器（每頁獨立、首頁卡片同步顯示）
+   5) 聯絡按鈕點擊次數（電話、LINE、線上掛號、看診時間、導航）
    計數器沒設定或連線失敗時，網站其他功能完全不受影響。
    ========================================================================== */
 (function () {
@@ -155,6 +156,46 @@
       slugs.forEach(function (s) { if (!(s in seen)) render(s, 0); });
     });
   }
+
+  /* ---------- 5. 聯絡按鈕點擊次數 ---------- */
+  // 借用同一個「+1」函式，按月累計，只記「哪個按鈕、在哪一頁、被點幾次」，
+  // 不記任何人的資料。名稱格式：tap-年月-按鈕-位置-頁面，
+  // 例如 tap-202612-phone-bar-20261119-accessory-navicular。
+  // 位置：bar＝手機底部快捷列、footer＝頁尾、page＝內文。
+  // 點了不等於真的打通電話或掛號成功。同一次瀏覽、同一顆按鈕只算一次。
+  function tapKind(a) {
+    var h = a.getAttribute('href') || '';
+    if (h.indexOf('tel:') === 0) return 'phone';
+    if (h.indexOf('https://lin.ee/') === 0) return 'line';
+    if (h.indexOf('https://pinmed.co/') === 0) return 'booking';
+    if (h.indexOf('https://maps.google.com/') === 0) return 'map';
+    if (/\/notice\/#hours$/.test(h)) return 'hours';
+    return '';
+  }
+  // 只有正式網站才送出；本機預覽只在主控台顯示，測試不會灌進正式數字。
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var isLive = !!canonical && canonical.href.indexOf(location.origin + '/') === 0;
+
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    var kind = a ? tapKind(a) : '';
+    if (!kind) return;
+    var place = a.closest('.quickbar') ? 'bar' : a.closest('.site-footer') ? 'footer' : 'page';
+    var d = new Date();
+    var slug = 'tap-' + d.getFullYear() + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + kind + '-' + place + '-' + pageSlug;
+    try {
+      if (sessionStorage.getItem('ht:' + slug)) return;
+      sessionStorage.setItem('ht:' + slug, '1');
+    } catch (err) { /* 無痕模式等情況：照算 */ }
+    if (!isLive) {
+      if (window.console && console.info) console.info('[tap]', slug);
+      return;
+    }
+    // keepalive：點了連結離開這一頁，這筆仍會送完。失敗就算了，不影響按鈕本身。
+    fetch(API + '/rpc/increment_view', {
+      method: 'POST', headers: HEADERS, keepalive: true, body: JSON.stringify({ page_slug: slug }),
+    }).catch(function () {});
+  });
 
   var work = shouldCount() ? increment() : Promise.resolve();
   work.then(readAll).catch(function (err) {

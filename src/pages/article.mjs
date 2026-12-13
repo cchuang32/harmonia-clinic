@@ -48,6 +48,18 @@ export function articlePage(a, nav = {}) {
         </div>
       </div>`;
 
+  // 衛教文章結尾的看診資訊：讀完想看診的人，不必回選單自己找。公告不放。
+  const visit = a.tag === NOTICE_TAG ? '' : `<section class="article-visit">
+        <h2>想來門診評估？</h2>
+        <p>君禾診所位於新竹縣湖口鄉。肌肉骨骼與神經疼痛、慢性病追蹤，以及感冒、過敏等急性症狀，都可以來門診評估。看診前，可以先看這幾頁：</p>
+        <ul>
+          <li><a href="${url('/services/')}">治療項目</a></li>
+          <li><a href="${url('/doctors/')}">醫師介紹</a></li>
+          <li><a href="${url('/notice/')}#hours">看診時間與掛號</a></li>
+          <li><a href="${url('/location/')}">位置與交通</a></li>
+        </ul>
+      </section>`;
+
   const body = `
 <article class="article">
   <div class="wrap article-head">
@@ -75,6 +87,8 @@ ${a.html}
         若症狀持續或加重，請儘早就醫。有任何疑問，歡迎來電
         <a href="${esc(site.contact.phoneHref)}">${esc(site.contact.phone)}</a> 詢問${esc(site.nameZh)}。
       </p>
+
+      ${visit}
 
       <nav class="article-nav" aria-label="上下篇文章">
         ${nav.prev ? `<a href="${url('/' + nav.prev.slug + '/')}"><small>← 上一篇</small><strong>${esc(nav.prev.title)}</strong></a>` : '<span></span>'}

@@ -452,7 +452,7 @@ async function build() {
     `> ${site.seo.clinicDescription}\n` +
     `> 地址：${site.contact.address}｜電話：${site.contact.phone}\n` +
     `> 看診時間：${hoursLine}\n` +
-    `> 掛號：現場或電話掛號（LINE 線上掛號尚未開放）\n\n` +
+    `> 掛號：現場、電話、LINE（${site.contact.lineId}）或線上掛號 ${site.contact.bookingUrl}\n\n` +
     `## 主要頁面\n` +
     navPages.map((n) => `- [${n.label}](${site.url}${n.href})`).join('\n') + `\n- [就醫須知](${site.url}/notice/)` + '\n\n' +
     `## 衛教文章\n` +

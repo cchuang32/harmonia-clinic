@@ -35,7 +35,7 @@ export function homePage(articles) {
         <p class="hero-lead">位於新竹湖口。日常的大小病，以及各種疼痛問題，都可以先來門診看看。<br class="only-wide">看診不只是解決眼前的不舒服，而是理解你的生活，一起找到走得長久的方式。</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="${site.contact.phoneHref}">${icons.phone} 預約掛號 ${esc(site.contact.phone)}</a>
-          <a class="btn btn--ghost" href="${esc(site.contact.lineUrl)}" target="_blank" rel="noopener">${icons.chat} 加入 LINE 好友</a>
+          <a class="btn btn--ghost" href="${esc(site.contact.lineUrl)}" target="_blank" rel="noopener">${icons.chat} LINE 預約掛號</a>
           <a class="btn btn--ghost" href="${url('/notice/')}#hours">看診時間與掛號</a>
         </div>
       </div>
