@@ -1,7 +1,7 @@
 {
   "/": {
-    "hash": "c687406181a10330",
-    "updated": "2026-12-13"
+    "hash": "181d900d78f81960",
+    "updated": "2026-12-25"
   },
   "services": {
     "hash": "9ab0b5bb798a6bac",
@@ -12,16 +12,16 @@
     "updated": "2026-12-13"
   },
   "features": {
-    "hash": "a7f9cefba2739fd8",
-    "updated": "2026-12-02"
+    "hash": "e75ed71d0bd50c06",
+    "updated": "2026-12-25"
   },
   "doctors": {
     "hash": "60f25e88fcce4346",
     "updated": "2026-12-02"
   },
   "articles": {
-    "hash": "ade81a1334c73ef3",
-    "updated": "2026-12-13"
+    "hash": "243ea40aeb1dfc7f",
+    "updated": "2026-12-25"
   },
   "location": {
     "hash": "ec738a1307d4384c",

@@ -17,6 +17,10 @@ import { icons } from '../components.mjs';
 //   doc: { href: '/assets/docs/nutrition-iv-poster.pdf', label: '看營養點滴說明海報（PDF）' },
 // 不填則不顯示。
 //
+// 要連到站內的衛教文章，改用 link（在同一個分頁開啟）：
+//   link: { href: '/20261225-shockwave-therapy/', label: '看體外震波治療的衛教文章' },
+// 不填則不顯示。
+//
 // 衛教文字的寫法原則：只描述「這是什麼、過程如何」，不寫療效保證，
 // 是否適用一律導回醫師評估。這是醫療廣告規範下最安全的寫法，
 // 若要加入療效相關敘述，請先由醫師確認過再放。
@@ -45,6 +49,7 @@ const facilities = [
     photo: '/assets/img/facility-shockwave-room.jpg',
     photoAlt: '君禾診所治療室裡的體外震波治療儀：推車上放著震波主機與治療探頭，檯面上備有多顆不同尺寸的傳導頭，左側為診療床',
     desc: '將聲波能量從體表傳入深層組織，不需開刀、不用麻醉，治療結束即可自行離開。單次約十幾分鐘，通常安排數次為一個療程。過程中會有痠脹感，強度會依你的耐受度調整。',
+    link: { href: '/20261225-shockwave-therapy/', label: '看體外震波治療的衛教文章' },
   },
   {
     icon: 'iv', title: '營養點滴',
@@ -130,6 +135,7 @@ export function featuresPage() {
           : `<div class="card-icon">${icons[f.icon]}</div>`}
         <h3>${esc(f.title)}</h3>
         <p>${esc(f.desc)}</p>
+        ${f.link ? `<a class="service-block-link" href="${url(f.link.href)}">${esc(f.link.label)}<span aria-hidden="true">→</span></a>` : ''}
         ${f.doc ? `<a class="service-block-link" href="${url(f.doc.href)}" target="_blank" rel="noopener">${esc(f.doc.label)}<span aria-hidden="true">→</span></a>` : ''}
       </div>`).join('\n      ')}
     </div>
