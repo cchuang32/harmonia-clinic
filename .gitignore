@@ -33,3 +33,6 @@ rotator cuff/
 
 # 放在根目錄的文章定稿，整理進 content/articles/ 之後不進版控
 *官網衛教文章定稿*.md
+
+# AI 工具下載的原始圖檔，備份到 ~/Pictures/君禾診所-原圖/ 之後才做上線版
+media-generation-*
